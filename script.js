@@ -1,4 +1,5 @@
 let count = 0;
+
 const counterDisplay = document.getElementById('counter');
 const resetBtn = document.getElementById('resetBtn');
 
@@ -15,25 +16,22 @@ function increaseCount() {
 
     // Hiệu ứng phóng to
     counterDisplay.style.transform = "scale(1.2)";
+
     setTimeout(() => {
         counterDisplay.style.transform = "scale(1)";
     }, 100);
 }
 
-// Chạm hoặc click bất cứ đâu
-document.addEventListener('touchstart', (e) => {
+// Chạm bất kỳ đâu trên màn hình
+document.addEventListener('pointerdown', (e) => {
     if (e.target.id !== 'resetBtn') {
         increaseCount();
     }
 });
 
-document.addEventListener('click', (e) => {
-    if (e.target.id !== 'resetBtn') {
-        increaseCount();
-    }
-});
-
-resetBtn.addEventListener('click', () => {
+// Reset
+resetBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     count = 0;
     counterDisplay.textContent = count;
 });
