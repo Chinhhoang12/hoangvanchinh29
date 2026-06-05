@@ -17,20 +17,39 @@ function increaseCount() {
     // Hiệu ứng phóng to
     counterDisplay.style.transform = "scale(1.2)";
 
-    setTimeout(() => {
+    setTimeout(function () {
         counterDisplay.style.transform = "scale(1)";
     }, 100);
 }
 
-// Chạm bất kỳ đâu trên màn hình
-document.addEventListener('pointerdown', (e) => {
+let lastTouchTime = 0;
+
+// Hỗ trợ iPhone / Android
+document.addEventListener(
+    'touchstart',
+    function (e) {
+        lastTouchTime = Date.now();
+
+        if (e.target.id !== 'resetBtn') {
+            increaseCount();
+        }
+    },
+    { passive: true }
+);
+
+// Hỗ trợ PC, tránh tăng 2 lần sau touch
+document.addEventListener('click', function (e) {
+    if (Date.now() - lastTouchTime < 500) {
+        return;
+    }
+
     if (e.target.id !== 'resetBtn') {
         increaseCount();
     }
 });
 
 // Reset
-resetBtn.addEventListener('click', (e) => {
+resetBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     count = 0;
     counterDisplay.textContent = count;
