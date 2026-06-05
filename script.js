@@ -1,16 +1,36 @@
 let count = 0;
 const counterDisplay = document.getElementById('counter');
-const touchBtn = document.getElementById('touchBtn');
 const resetBtn = document.getElementById('resetBtn');
 
-touchBtn.addEventListener('touchstart', () => {
+function randomColor() {
+    return `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`;
+}
+
+function increaseCount() {
     count++;
     counterDisplay.textContent = count;
+
+    // Đổi màu ngẫu nhiên
+    counterDisplay.style.color = randomColor();
+
+    // Hiệu ứng phóng to
+    counterDisplay.style.transform = "scale(1.2)";
+    setTimeout(() => {
+        counterDisplay.style.transform = "scale(1)";
+    }, 100);
+}
+
+// Chạm hoặc click bất cứ đâu
+document.addEventListener('touchstart', (e) => {
+    if (e.target.id !== 'resetBtn') {
+        increaseCount();
+    }
 });
 
-touchBtn.addEventListener('click', () => {
-    count++;
-    counterDisplay.textContent = count;
+document.addEventListener('click', (e) => {
+    if (e.target.id !== 'resetBtn') {
+        increaseCount();
+    }
 });
 
 resetBtn.addEventListener('click', () => {
